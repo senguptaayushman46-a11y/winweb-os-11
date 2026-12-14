@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO Meta Tags -->
+  <title>WinWeb OS 11 — Free Browser Operating System | About ASG Fun</title>
+  <meta name="description" content="Discover WinWeb OS 11 by ASG Fun — a free, Windows 11-inspired desktop operating system that runs right in your web browser with a real HTML App Studio, Terminal, Paint Studio, AI Copilot, and arcade games." />
+  <meta name="author" content="ASG Fun" />
+  <meta name="robots" content="index, follow" />
+  <!-- Optional: If using Google Search Console HTML-tag verification, paste your meta tag right below -->
+  <link rel="canonical" href="https://winweb-os11.netlify.app/" />
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:title" content="WinWeb OS 11 — Free Browser Operating System by ASG Fun" />
+  <meta property="og:description" content="Boot a full Windows 11-style operating system right in your browser. Zero downloads. Includes Terminal, Real HTML App Studio, Paint Studio, AI Copilot, Weather, and Arcade Games." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://winweb-os11.netlify.app/" />
+
+  <!-- Structured Data for Google Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "WinWeb OS 11",
+    "url": "https://winweb-os11.netlify.app/",
+    "applicationCategory": "DesktopEnvironment",
+    "operatingSystem": "Web Browser",
+    "creator": {
+      "@type": "Organization",
+      "name": "ASG Fun"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "A free browser-based operating system built by ASG Fun featuring a realistic terminal, real HTML App Studio, Paint Studio, live weather, AI Copilot, and classic games."
+  }
+  </script>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle animated ambient bloom background */
+    body {
+      background-color: #050814;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .ambient-bg {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 18%, rgba(139, 92, 246, 0.24), transparent 45%),
+        radial-gradient(circle at 50% 65%, rgba(14, 165, 233, 0.12), transparent 50%),
+        linear-gradient(180deg, #050814 0%, #0b1124 52%, #050814 100%);
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+    }
+
+    .glass-card-hover {
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 20px 45px -15px rgba(56, 189, 248, 0.25);
+    }
+
+    .hero-glow {
+      box-shadow: 0 0 80px -15px rgba(56, 189, 248, 0.35), 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .launch-btn {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #a855f7 100%);
+      box-shadow: 0 10px 30px -6px rgba(99, 102, 241, 0.6);
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+    .launch-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-2px);
+      box-shadow: 0 16px 38px -6px rgba(56, 189, 248, 0.65);
+    }
+    .launch-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle grid overlay */
+    .bg-grid {
+      background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+  </style>
+</head>
+<body class="ambient-bg font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Decorative subtle grid -->
+  <div class="fixed inset-0 bg-grid pointer-events-none z-0"></div>
+
+  <!-- 1. STICKY NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#050814]/75 backdrop-blur-xl">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 p-2 grid grid-cols-2 gap-0.5 shadow-lg shadow-sky-500/30 group-hover:scale-105 transition">
+          <div class="bg-white/95 rounded-[1.5px]"></div>
+          <div class="bg-white/95 rounded-[1.5px]"></div>
+          <div class="bg-white/95 rounded-[1.5px]"></div>
+          <div class="bg-white/95 rounded-[1.5px]"></div>
+        </div>
+        <div class="leading-tight">
+          <div class="text-sm font-extrabold tracking-tight text-white">WinWeb OS 11</div>
+          <div class="text-[11px] font-semibold text-sky-400">by ASG Fun</div>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#about" class="hover:text-white transition">About Us</a>
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#how-it-works" class="hover:text-white transition">How It Works</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </div>
+
+      <!-- Nav Launch CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-2.5">
+        <a
+          href="./os.html"
+          class="launch-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white inline-flex items-center gap-1.5"
+        >
+          <span>Launch OS</span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          class="md:hidden w-10 h-10 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 flex items-center justify-center text-lg cursor-pointer"
+        >
+          ☰
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#070b1a]/95 px-4 py-3 flex flex-col gap-2 text-sm font-medium">
+      <a href="#about" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">About Us</a>
+      <a href="#features" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">Features</a>
+      <a href="#how-it-works" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">How It Works</a>
+      <a href="#faq" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-white/10 text-slate-200">FAQ</a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10">
+
+    <!-- 2. HERO SECTION -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 pt-14 pb-20 md:pt-20 md:pb-24">
+      <div class="text-center max-w-3xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/30 text-sky-300 text-xs font-semibold mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>100% Free • Runs Instantly in Any Browser • Built by ASG Fun</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.08] text-white">
+          A Full Desktop OS.<br />
+          <span class="bg-gradient-to-r from-sky-400 via-indigo-400 to-fuchsia-400 bg-clip-text text-transparent">
+            Right Inside Your Browser.
+          </span>
+        </h1>
+
+        <p class="mt-5 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          Welcome to <strong class="text-white">WinWeb OS 11</strong> by <strong class="text-sky-300">ASG Fun</strong> — an interactive, Windows 11-inspired web operating system you can boot up, explore in fullscreen, code real HTML apps inside, and close anytime with zero downloads.
+        </p>
+
+        <!-- Primary Action Buttons -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <a
+            href="./os.html"
+            class="launch-btn w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-extrabold text-white inline-flex items-center justify-center gap-2.5"
+          >
+            <span>🚀 Launch WinWeb OS 11</span>
+          </a>
+          <a
+            href="#about"
+            class="w-full sm:w-auto px-7 py-4 rounded-2xl glass-card hover:bg-white/10 text-sm font-bold text-slate-100 inline-flex items-center justify-center gap-2 transition"
+          >
+            <span>Read Our Story</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+        <!-- Quick Highlights Strip -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> No Installation Required</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Cloud Account Sync</span>
+          <span class="inline-flex items-center gap-1.5"><span class="text-emerald-400">✓</span> Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono text-[10px]">F</kbd> Fullscreen / <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 font-mono text-[10px]">Esc</kbd> Exit</span>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE OS PREVIEW WINDOW -->
+      <div class="mt-14 max-w-4xl mx-auto reveal">
+        <div class="rounded-3xl overflow-hidden border border-white/15 hero-glow bg-gradient-to-br from-slate-900 via-indigo-950/80 to-slate-950">
+          <!-- Mock Window Top Bar -->
+          <div class="px-4 py-3 bg-black/40 border-b border-white/10 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+              <span class="ml-2 text-xs font-semibold text-slate-300">Interactive Sneak Peek — WinWeb OS 11</span>
+            </div>
+            <!-- Interactive Preview Tabs -->
+            <div class="flex items-center gap-1.5 bg-white/5 p-1 rounded-xl border border-white/10 text-xs">
+              <button data-preview="terminal" class="preview-tab px-3 py-1 rounded-lg bg-sky-500 text-white font-semibold cursor-pointer transition">💻 Terminal</button>
+              <button data-preview="studio" class="preview-tab px-3 py-1 rounded-lg text-slate-300 hover:bg-white/10 font-medium cursor-pointer transition">🛠️ App Studio</button>
+              <button data-preview="paint" class="preview-tab px-3 py-1 rounded-lg text-slate-300 hover:bg-white/10 font-medium cursor-pointer transition">🎨 Paint</button>
+              <button data-preview="arcade" class="preview-tab px-3 py-1 rounded-lg text-slate-300 hover:bg-white/10 font-medium cursor-pointer transition">🎮 Arcade</button>
+            </div>
+          </div>
+
+          <!-- Dynamic Preview Screen -->
+          <div class="p-5 sm:p-8 min-h-[290px] flex flex-col justify-between bg-[radial-gradient(circle_at_25%_20%,rgba(56,189,248,0.28),transparent_48%),radial-gradient(circle_at_80%_75%,rgba(168,85,247,0.26),transparent_50%)]">
+            <div id="preview-stage" class="glass-card rounded-2xl p-5 shadow-2xl border border-white/15">
+              <!-- Populated by JavaScript -->
+            </div>
+
+            <!-- Simulated Glass Taskbar -->
+            <div class="mt-6 px-4 py-2.5 rounded-2xl bg-slate-950/75 border border-white/10 backdrop-blur-md flex items-center justify-between text-xs">
+              <div class="flex items-center gap-2 text-sky-300 font-semibold">
+                <span>⛅</span>
+                <span class="hidden sm:inline">Live Weather &amp; News</span>
+              </div>
+              <div class="flex items-center gap-3 text-base">
+                <span title="Start">🪟</span>
+                <span title="File Explorer">📁</span>
+                <span title="Googl Browser">🌐</span>
+                <span title="App Studio">🛠️</span>
+                <span title="Terminal">💻</span>
+                <span title="Copilot AI" class="w-6 h-6 rounded-full bg-gradient-to-br from-sky-400 via-indigo-500 to-fuchsia-500 inline-flex items-center justify-center text-white text-xs font-bold">✦</span>
+              </div>
+              <div id="preview-clock" class="font-mono text-[11px] text-slate-300">12:00 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. ABOUT US SECTION -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <!-- Story Column -->
+        <div class="lg:col-span-7 reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">About ASG Fun</span>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Why We Built an Operating System Inside a Web Page
+          </h2>
+          <div class="mt-5 space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+            <p>
+              At <strong class="text-white">ASG Fun</strong>, we love pushing what web browsers can do. Just like developers on Linux build custom operating systems from scratch, we dreamed of creating a fast, customizable, Windows-inspired OS that anyone could open, play with, and close in seconds.
+            </p>
+            <p>
+              Because traditional desktop operating systems are locked down and heavy to install, we flipped the idea on its head: <strong class="text-sky-300">what if the entire OS lived natively in HTML, CSS, and JavaScript?</strong>
+            </p>
+            <p>
+              The result is <strong class="text-white">WinWeb OS 11</strong> — a playful, creative digital desktop where you can manage files, write and install your own live HTML apps, draw in Paint Studio, run realistic terminal commands, check live local weather, chat with an AI Copilot, and chase arcade high scores from any device.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mission / Stats Cards Column -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4 reveal">
+          <div class="glass-card glass-card-hover rounded-2xl p-5">
+            <div class="text-3xl font-black text-sky-400">10+</div>
+            <div class="mt-1 text-sm font-bold text-white">Built-In Apps</div>
+            <p class="mt-1 text-xs text-slate-400">From App Studio &amp; Terminal to Paint Studio and Googl Search.</p>
+          </div>
+          <div class="glass-card glass-card-hover rounded-2xl p-5">
+            <div class="text-3xl font-black text-emerald-400">0 MB</div>
+            <div class="mt-1 text-sm font-bold text-white">Download Size</div>
+            <p class="mt-1 text-xs text-slate-400">No setup wizards, no disk space needed — boots straight in your tab.</p>
+          </div>
+          <div class="glass-card glass-card-hover rounded-2xl p-5">
+            <div class="text-3xl font-black text-fuchsia-400">100%</div>
+            <div class="mt-1 text-sm font-bold text-white">Free Forever</div>
+            <p class="mt-1 text-xs text-slate-400">Built for curiosity, coding experiments, and pure fun.</p>
+          </div>
+          <div class="glass-card glass-card-hover rounded-2xl p-5">
+            <div class="text-3xl font-black text-amber-400">∞</div>
+            <div class="mt-1 text-sm font-bold text-white">Custom Apps</div>
+            <p class="mt-1 text-xs text-slate-400">Code real HTML pages inside App Studio and install them to Desktop.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FEATURES BENTO GRID -->
+    <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24">
+      <div class="text-center max-w-2xl mx-auto reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Packed With Possibilities</span>
+        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+          Everything Inside WinWeb OS 11
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-400">
+          Designed with frosted-glass aesthetics, smooth multitasking windows, and genuinely useful creative tools.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Feature 1 -->
+        <article class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl mb-4">🛠️</div>
+          <h3 class="text-lg font-bold text-white">Real HTML App Studio</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Write or paste full <code class="font-mono text-xs text-sky-300">&lt;!DOCTYPE html&gt;</code> pages, test them live with a built-in DevTools console, and click <strong>Install to OS</strong> to add your creations right onto the Desktop.
+          </p>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-2xl mb-4">💻</div>
+          <h3 class="text-lg font-bold text-white">Realistic Terminal</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Features command history, Tab autocomplete, virtual file manipulation (<code class="font-mono text-xs text-emerald-300">ls, cd, mkdir, cat, tree, rm</code>), process control, and <code class="font-mono text-xs text-emerald-300">neofetch</code>.
+          </p>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-fuchsia-500/15 border border-fuchsia-400/30 flex items-center justify-center text-2xl mb-4">🎨</div>
+          <h3 class="text-lg font-bold text-white">Redesigned Paint Studio</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Create digital art with Brush, Highlighter, Spray, Fill Bucket, Shapes, Eyedropper, Light/Dark canvas paper, multi-step Undo/Redo, and 1-click PNG export.
+          </p>
+        </article>
+
+        <!-- Feature 4 -->
+        <article class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-2xl mb-4">✦</div>
+          <h3 class="text-lg font-bold text-white">AI Copilot Assistant</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">Alt+C</kbd> anytime to open Copilot — switch Dark/Light themes, launch apps, change wallpapers, or plug in a Gemini API key for full AI chat.
+          </p>
+        </article>
+
+        <!-- Feature 5 -->
+        <article class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-2xl mb-4">🌤️</div>
+          <h3 class="text-lg font-bold text-white">Live Weather &amp; Googl Browser</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Get real-time GPS or city-based weather forecasts with animated sky scenes, world headlines, and a built-in search browser with instant calculator &amp; article reader.
+          </p>
+        </article>
+
+        <!-- Feature 6 -->
+        <article class="glass-card glass-card-hover rounded-2xl p-6 reveal">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-2xl mb-4">🎮</div>
+          <h3 class="text-lg font-bold text-white">Built-In Arcade &amp; Cloud Sync</h3>
+          <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+            Take a break with <strong>Neon Snake</strong> and <strong>2048 Classic</strong>. Your files, custom HTML apps, themes, weather city, and high scores stay synced to your personal account.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. HOW IT WORKS (3 STEPS) -->
+    <section id="how-it-works" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 border border-white/15 reveal">
+        <div class="text-center max-w-xl mx-auto">
+          <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Ready In Seconds</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold text-white">How to Get Started</h2>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+            <div class="w-9 h-9 rounded-xl bg-sky-500 text-white font-extrabold flex items-center justify-center text-sm mb-4">1</div>
+            <h3 class="text-base font-bold text-white">Click Launch OS</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Open WinWeb OS 11 directly in your browser. Watch the quick boot animation load the kernel and desktop.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+            <div class="w-9 h-9 rounded-xl bg-indigo-500 text-white font-extrabold flex items-center justify-center text-sm mb-4">2</div>
+            <h3 class="text-base font-bold text-white">Create Your Profile</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Pick an avatar, choose a fun username, and set your weather city so all your files and apps stay saved.
+            </p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white/5 border border-white/10">
+            <div class="w-9 h-9 rounded-xl bg-fuchsia-500 text-white font-extrabold flex items-center justify-center text-sm mb-4">3</div>
+            <h3 class="text-base font-bold text-white">Explore in Fullscreen</h3>
+            <p class="mt-1.5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Enjoy the immersive desktop! Press <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">Esc</kbd> to exit fullscreen or <kbd class="px-1.5 py-0.5 rounded bg-white/10 font-mono text-xs">F</kbd> to jump right back in.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ ACCORDION -->
+    <section id="faq" class="max-w-3xl mx-auto px-4 sm:px-6 py-16">
+      <div class="text-center mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-widest text-sky-400">Questions &amp; Answers</span>
+        <h2 class="mt-2 text-3xl font-extrabold text-white">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-3 reveal" id="faq-list">
+        <div class="faq-item glass-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white cursor-pointer">
+            <span>Is WinWeb OS 11 completely free to use?</span>
+            <span class="faq-icon text-sky-400 text-xl transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+            Yes! WinWeb OS 11 by ASG Fun is 100% free with no downloads, subscriptions, or installations required. Just open it in any modern desktop or mobile browser and start exploring.
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white cursor-pointer">
+            <span>Does it change anything on my real computer?</span>
+            <span class="faq-icon text-sky-400 text-xl transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+            Not at all! Everything runs safely inside your web browser sandbox. You can enter fullscreen to get the full desktop feel and close the tab anytime without affecting your real Windows, Mac, or Linux system.
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white cursor-pointer">
+            <span>How do I reopen the User Instructions inside the OS?</span>
+            <span class="faq-icon text-sky-400 text-xl transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+            The interactive User Guide opens automatically on your first login. Whenever you want to check shortcuts or tips again, just open <strong>Terminal</strong> and type <code class="font-mono text-sky-300">guide</code> or <code class="font-mono text-sky-300">instructions</code>.
+          </div>
+        </div>
+
+        <div class="faq-item glass-card rounded-2xl overflow-hidden">
+          <button type="button" class="faq-trigger w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-white cursor-pointer">
+            <span>Can I run my own HTML, CSS, and JavaScript code inside WinWeb OS?</span>
+            <span class="faq-icon text-sky-400 text-xl transition-transform duration-200">+</span>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed">
+            Yes! Open <strong>App Studio</strong> inside the OS to write or paste complete HTML5 apps, run them live with a built-in console, save <code class="font-mono text-sky-300">.html</code> files, and even install them onto your WinWeb OS Desktop.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL LAUNCH CTA BANNER -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-24 reveal">
+      <div class="relative rounded-3xl overflow-hidden p-8 sm:p-14 text-center border border-sky-400/30 bg-gradient-to-br from-sky-600/25 via-indigo-700/25 to-fuchsia-600/25 backdrop-blur-xl shadow-2xl">
+        <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+          Ready to Boot Up?
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-slate-200 max-w-xl mx-auto">
+          Jump into <strong class="text-white">WinWeb OS 11</strong> right now — code a mini-app, explore the Terminal, paint something cool, or beat your high score in Snake.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href="./os.html"
+            class="launch-btn w-full sm:w-auto px-9 py-4 rounded-2xl text-base font-extrabold text-white inline-flex items-center justify-center gap-2"
+          >
+            <span>🚀 Launch WinWeb OS 11 Now</span>
+          </a>
+        </div>
+        <p class="mt-4 text-[11px] text-slate-400">
+          Fun Tip: Please use a unique password made just for WinWeb OS — never reuse passwords from your real accounts.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="relative z-10 border-t border-white/10 bg-[#040610]/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-2.5">
+        <div class="w-6 h-6 rounded-lg bg-gradient-to-br from-sky-400 to-indigo-600 p-1 grid grid-cols-2 gap-0.5">
+          <div class="bg-white rounded-[1px]"></div><div class="bg-white rounded-[1px]"></div>
+          <div class="bg-white rounded-[1px]"></div><div class="bg-white rounded-[1px]"></div>
+        </div>
+        <span><strong class="text-white">WinWeb OS 11</strong> • Crafted by <strong class="text-sky-400">ASG Fun</strong></span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#about" class="hover:text-white transition">About</a>
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+        <a href="./os.html" class="text-sky-400 font-semibold hover:text-sky-300 transition">Open OS →</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVITY SCRIPT -->
+  <script>
+    (() => {
+      'use strict';
+
+      // 1. Mobile navigation menu toggle
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+          link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+      }
+
+      // 2. Live clock in the hero preview taskbar
+      const clockEl = document.getElementById('preview-clock');
+      const updateClock = () => {
+        if (clockEl) {
+          clockEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // 3. Interactive Hero Preview Tabs
+      const PREVIEW_VIEWS = {
+        terminal: `
+          <div class="font-mono text-xs sm:text-sm space-y-1.5 text-left">
+            <div class="text-sky-400 font-bold">WinWeb OS 11 Terminal [ASG Fun Edition]</div>
+            <div class="text-emerald-400">player@winweb-os:/Desktop$ <span class="text-white">neofetch</span></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+              <pre class="text-cyan-300 leading-tight overflow-x-auto">██╗    ██╗██╗███╗   ██╗
+██║    ██║██║████╗  ██║
+██║ █╗ ██║██║██╔██╗ ██║
+██║███╗██║██║██║╚██╗██║
+╚███╔███╔╝██║██║ ╚████║</pre>
+              <div class="space-y-1 text-slate-300">
+                <div><span class="text-sky-400 font-semibold">OS:</span> WinWeb OS 11</div>
+                <div><span class="text-sky-400 font-semibold">Studio:</span> ASG Fun</div>
+                <div><span class="text-sky-400 font-semibold">Shell:</span> WebBash + Autocomplete</div>
+                <div><span class="text-sky-400 font-semibold">Theme:</span> Dark Glass / Matrix Rain</div>
+                <div><span class="text-sky-400 font-semibold">Status:</span> <span class="text-emerald-400">Ready to Boot</span></div>
+              </div>
+            </div>
+          </div>
+        `,
+        studio: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left text-xs">
+            <div class="rounded-xl bg-[#070c18] border border-white/10 p-3.5 font-mono text-sky-200 overflow-x-auto">
+              <div class="text-[10px] text-slate-400 mb-2">📄 my-app.html — Full Real HTML Mode</div>
+              <pre class="leading-relaxed text-[11px]">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;body style="background:#0f172a;color:#38bdf8"&gt;
+    &lt;h2&gt;Hello from App Studio!&lt;/h2&gt;
+    &lt;button&gt;Click Me!&lt;/button&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+            </div>
+            <div class="rounded-xl bg-gradient-to-br from-indigo-950 to-slate-900 border border-sky-400/30 p-4 flex flex-col items-center justify-center text-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Live Preview Running</span>
+              <div class="text-base font-extrabold text-sky-300">Hello from App Studio!</div>
+              <span class="px-3.5 py-1.5 rounded-lg bg-sky-500 text-slate-950 font-bold text-xs">⬇ Install to OS Desktop</span>
+            </div>
+          </div>
+        `,
+        paint: `
+          <div class="flex flex-col sm:flex-row items-center gap-4 text-left">
+            <div class="flex sm:flex-col gap-2 bg-black/30 p-2 rounded-xl border border-white/10 text-base">
+              <span class="w-8 h-8 rounded-lg bg-sky-500 flex items-center justify-center">✏️</span>
+              <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">🪣</span>
+              <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">▭</span>
+              <span class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center">💧</span>
+            </div>
+            <div class="flex-1 w-full rounded-xl bg-slate-950/90 border border-white/15 p-5 flex flex-col items-center justify-center gap-2 text-center min-h-[145px]">
+              <div class="text-2xl font-black bg-gradient-to-r from-sky-400 via-pink-400 to-amber-300 bg-clip-text text-transparent">Paint Studio</div>
+              <p class="text-xs text-slate-300 max-w-sm">Brush, Highlighter, Spray, Flood Fill, Shapes, Eyedropper, 16-Color Palette, Light/Dark Paper, Undo/Redo &amp; PNG Export.</p>
+            </div>
+          </div>
+        `,
+        arcade: `
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+            <div class="p-4 rounded-xl bg-gradient-to-br from-emerald-500/20 to-teal-950/50 border border-emerald-400/30">
+              <div class="text-2xl">🐍</div>
+              <div class="mt-1.5 font-bold text-white text-sm">Neon Snake</div>
+              <p class="text-xs text-slate-300 mt-1">Classic arcade action with glowing visuals and saved personal high scores.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-gradient-to-br from-amber-500/20 to-orange-950/50 border border-amber-400/30">
+              <div class="text-2xl">🔢</div>
+              <div class="mt-1.5 font-bold text-white text-sm">2048 Classic</div>
+              <p class="text-xs text-slate-300 mt-1">Slide and merge numbered tiles right on your desktop while tracking your best run.</p>
+            </div>
+          </div>
+        `
+      };
+
+      const stage = document.getElementById('preview-stage');
+      const tabs = document.querySelectorAll('.preview-tab');
+
+      const setPreview = (key) => {
+        if (!stage || !PREVIEW_VIEWS[key]) return;
+        stage.innerHTML = PREVIEW_VIEWS[key];
+        tabs.forEach(btn => {
+          const active = btn.dataset.preview === key;
+          btn.className = active
+            ? 'preview-tab px-3 py-1 rounded-lg bg-sky-500 text-white font-semibold cursor-pointer transition'
+            : 'preview-tab px-3 py-1 rounded-lg text-slate-300 hover:bg-white/10 font-medium cursor-pointer transition';
+        });
+      };
+
+      tabs.forEach(btn => {
+        btn.addEventListener('click', () => setPreview(btn.dataset.preview));
+      });
+      setPreview('terminal');
+
+      // 4. FAQ Accordion Interaction
+      document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const content = item.querySelector('.faq-content');
+          const icon = trigger.querySelector('.faq-icon');
+          const isOpen = !content.classList.contains('hidden');
+
+          // Close all others for a clean accordion feel
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.querySelector('.faq-content').classList.add('hidden');
+            other.querySelector('.faq-icon').style.transform = 'rotate(0deg)';
+          });
+
+          if (!isOpen) {
+            content.classList.remove('hidden');
+            icon.style.transform = 'rotate(45deg)';
+          }
+        });
+      });
+
+      // 5. Smooth Scroll Reveal Observer
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
